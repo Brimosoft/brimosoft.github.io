@@ -73,3 +73,11 @@
     });
   });
 })();
+
+// The year-end offer hides itself once its last day has passed (in case the site isn't rebuilt in time).
+(function () {
+  var offer = document.querySelector(".offer[data-until]");
+  if (!offer) return;
+  var now = new Date(), today = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+  if (today > offer.dataset.until) offer.hidden = true;
+})();
